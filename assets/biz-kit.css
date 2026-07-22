@@ -1,0 +1,266 @@
+/* ==========================================================================
+   biz-kit — общий движок для бизнес-сайтов портфолио
+   Тема задаётся через CSS-переменные на :root в CSS сайта.
+   ========================================================================== */
+
+:root {
+  --bk-accent: #2563eb;
+  --bk-accent-2: #1d4ed8;
+  --bk-accent-contrast: #ffffff;
+  --bk-bg: #ffffff;
+  --bk-surface: #f8fafc;
+  --bk-text: #0f172a;
+  --bk-muted: #64748b;
+  --bk-border: #e2e8f0;
+  --bk-radius: 14px;
+  --bk-radius-sm: 10px;
+  --bk-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --bk-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Кнопки ---------- */
+.bk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--bk-font);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 24px;
+  border-radius: var(--bk-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.bk-btn:active { transform: translateY(1px); }
+.bk-btn--primary {
+  background: var(--bk-accent);
+  color: var(--bk-accent-contrast);
+  box-shadow: 0 8px 20px -8px var(--bk-accent);
+}
+.bk-btn--primary:hover { background: var(--bk-accent-2); }
+.bk-btn--ghost {
+  background: transparent;
+  color: var(--bk-text);
+  border-color: var(--bk-border);
+}
+.bk-btn--ghost:hover { background: var(--bk-surface); }
+.bk-btn--block { width: 100%; }
+
+/* ---------- Каталог ---------- */
+.bk-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+.bk-card {
+  background: var(--bk-bg);
+  border: 1px solid var(--bk-border);
+  border-radius: var(--bk-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.bk-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--bk-shadow);
+  border-color: transparent;
+}
+.bk-card__media {
+  aspect-ratio: 4 / 3;
+  background: var(--bk-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: var(--bk-muted);
+  position: relative;
+  overflow: hidden;
+}
+.bk-card__body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.bk-card__title { font-size: 16px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.bk-card__desc { font-size: 13.5px; color: var(--bk-muted); margin: 0; flex: 1; line-height: 1.5; }
+.bk-card__foot {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 10px; gap: 10px;
+}
+.bk-card__price { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.bk-card__price small { font-size: 12px; font-weight: 500; color: var(--bk-muted); }
+.bk-card__btn {
+  font-size: 13px; font-weight: 600; padding: 9px 15px; border-radius: 8px;
+  background: var(--bk-accent); color: var(--bk-accent-contrast); border: 0; cursor: pointer;
+}
+.bk-card__btn:hover { background: var(--bk-accent-2); }
+
+/* ---------- Расписание ---------- */
+.bk-schedule { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.bk-sch-day {
+  border: 1px solid var(--bk-border);
+  border-radius: var(--bk-radius-sm);
+  padding: 14px 16px;
+  background: var(--bk-bg);
+}
+.bk-sch-day__name { font-size: 13px; font-weight: 600; color: var(--bk-text); text-transform: capitalize; }
+.bk-sch-day__time { font-size: 14px; color: var(--bk-muted); margin-top: 4px; }
+.bk-sch-day--off { opacity: 0.5; }
+.bk-sch-day--off .bk-sch-day__time { color: var(--bk-muted); }
+
+/* ---------- Калькулятор ---------- */
+.bk-calc {
+  border: 1px solid var(--bk-border);
+  border-radius: var(--bk-radius);
+  background: var(--bk-bg);
+  padding: 24px;
+}
+.bk-calc__item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; border-bottom: 1px solid var(--bk-border); gap: 14px;
+}
+.bk-calc__item:last-of-type { border-bottom: 0; }
+.bk-calc__item-info { flex: 1; }
+.bk-calc__item-name { font-size: 15px; font-weight: 500; }
+.bk-calc__item-price { font-size: 13px; color: var(--bk-muted); margin-top: 2px; }
+.bk-stepper { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--bk-border); border-radius: 999px; overflow: hidden; }
+.bk-stepper button {
+  width: 32px; height: 32px; border: 0; background: var(--bk-bg); cursor: pointer;
+  font-size: 16px; color: var(--bk-text); font-weight: 600;
+}
+.bk-stepper button:hover { background: var(--bk-surface); }
+.bk-stepper span { min-width: 34px; text-align: center; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bk-calc__total {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--bk-border);
+}
+.bk-calc__total-label { font-size: 14px; color: var(--bk-muted); }
+.bk-calc__total-value { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; }
+.bk-calc__note { font-size: 12.5px; color: var(--bk-muted); margin: 10px 0 0; }
+
+/* ---------- Оверлей / модалка ---------- */
+.bk-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  opacity: 0; transition: opacity 0.2s ease;
+}
+.bk-overlay[data-open="true"] { opacity: 1; }
+.bk-modal {
+  background: var(--bk-bg);
+  border-radius: var(--bk-radius);
+  width: 100%; max-width: 480px;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--bk-shadow);
+  transform: translateY(12px); transition: transform 0.2s ease;
+}
+.bk-overlay[data-open="true"] .bk-modal { transform: translateY(0); }
+.bk-modal__head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 22px 24px 0; gap: 12px;
+}
+.bk-modal__title { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+.bk-modal__sub { font-size: 14px; color: var(--bk-muted); margin: 4px 0 0; }
+.bk-modal__close {
+  border: 0; background: var(--bk-surface); width: 34px; height: 34px; border-radius: 50%;
+  cursor: pointer; font-size: 18px; color: var(--bk-muted); flex: 0 0 auto;
+}
+.bk-modal__close:hover { background: var(--bk-border); color: var(--bk-text); }
+.bk-modal__body { padding: 20px 24px 24px; }
+
+/* шаги wizard */
+.bk-steps { display: flex; gap: 6px; margin-bottom: 18px; }
+.bk-steps__dot { flex: 1; height: 4px; border-radius: 2px; background: var(--bk-border); }
+.bk-steps__dot[data-on="true"] { background: var(--bk-accent); }
+
+.bk-field { margin-bottom: 14px; }
+.bk-field > label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--bk-text); }
+.bk-input, .bk-select {
+  width: 100%; font-family: var(--bk-font); font-size: 15px;
+  padding: 12px 14px; border: 1px solid var(--bk-border); border-radius: var(--bk-radius-sm);
+  background: var(--bk-bg); color: var(--bk-text); transition: border-color 0.15s ease;
+}
+.bk-input:focus, .bk-select:focus { outline: none; border-color: var(--bk-accent); }
+
+.bk-options { display: grid; gap: 8px; }
+.bk-option {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border: 1px solid var(--bk-border); border-radius: var(--bk-radius-sm);
+  cursor: pointer; transition: all 0.15s ease; gap: 10px;
+}
+.bk-option:hover { border-color: var(--bk-accent); }
+.bk-option[data-on="true"] { border-color: var(--bk-accent); background: color-mix(in srgb, var(--bk-accent) 7%, transparent); }
+.bk-option__name { font-size: 14.5px; font-weight: 500; }
+.bk-option__meta { font-size: 12.5px; color: var(--bk-muted); }
+.bk-option__price { font-size: 14px; font-weight: 700; }
+
+.bk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.bk-chip {
+  padding: 9px 14px; border: 1px solid var(--bk-border); border-radius: 999px;
+  font-size: 13.5px; cursor: pointer; background: var(--bk-bg); transition: all 0.15s ease;
+  font-weight: 500;
+}
+.bk-chip:hover { border-color: var(--bk-accent); }
+.bk-chip[data-on="true"] { background: var(--bk-accent); color: var(--bk-accent-contrast); border-color: var(--bk-accent); }
+
+.bk-modal__foot {
+  display: flex; gap: 10px; margin-top: 6px;
+}
+.bk-modal__foot .bk-btn { flex: 1; }
+.bk-back {
+  background: transparent; color: var(--bk-muted); border: 1px solid var(--bk-border);
+}
+.bk-summary {
+  background: var(--bk-surface); border: 1px solid var(--bk-border);
+  border-radius: var(--bk-radius-sm); padding: 14px 16px; margin-bottom: 16px;
+}
+.bk-summary__row { display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0; }
+.bk-summary__row span:first-child { color: var(--bk-muted); }
+.bk-summary__total { font-weight: 700; font-size: 16px; border-top: 1px solid var(--bk-border); margin-top: 6px; padding-top: 8px; }
+
+/* успех */
+.bk-success { text-align: center; padding: 10px 0; }
+.bk-success__icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: color-mix(in srgb, var(--bk-accent) 14%, transparent);
+  color: var(--bk-accent);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 32px; margin-bottom: 16px;
+}
+.bk-success__title { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+.bk-success__text { font-size: 14.5px; color: var(--bk-muted); margin: 0; line-height: 1.6; }
+
+/* спиннер */
+.bk-spinner {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 3px solid var(--bk-border); border-top-color: var(--bk-accent);
+  animation: bk-spin 0.8s linear infinite; margin: 0 auto 16px;
+}
+@keyframes bk-spin { to { transform: rotate(360deg); } }
+
+/* карта оплаты */
+.bk-card-form { display: grid; gap: 12px; }
+.bk-card-vis {
+  background: linear-gradient(135deg, var(--bk-accent), var(--bk-accent-2));
+  color: var(--bk-accent-contrast);
+  border-radius: var(--bk-radius-sm);
+  padding: 18px 20px;
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+.bk-card-vis__row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; opacity: 0.85; }
+.bk-card-vis__num { font-size: 19px; margin: 18px 0 12px; letter-spacing: 0.12em; }
+.bk-card-vis__name { font-size: 13px; text-transform: uppercase; }
+
+/* тост */
+.bk-toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--bk-text); color: var(--bk-bg);
+  padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 500;
+  z-index: 1100; opacity: 0; transition: all 0.25s ease; box-shadow: var(--bk-shadow);
+}
+.bk-toast[data-on="true"] { opacity: 1; transform: translateX(-50%) translateY(0); }
